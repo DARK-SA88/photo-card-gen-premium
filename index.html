@@ -89,60 +89,88 @@ body {
   background: var(--bg-surface); border: 1.5px dashed rgba(200,0,26,0.35);
   border-radius: var(--radius); cursor: pointer; position:relative; overflow:hidden;
   height: 90px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transition: all 0.2s ease;
 }
-.upload-slot.loaded { border-style:solid; border-color: rgba(200,0,26,0.55); }
+.upload-slot:active { transform: scale(0.98); }
+.upload-slot.loaded { border-style:solid; border-color: rgba(200,0,26,0.55); box-shadow: 0 0 15px rgba(200,0,26,0.1); }
 .slot-thumb { width:100%; height:100%; object-fit:cover; display:none; opacity:0.5; }
 .upload-slot.loaded .slot-thumb { display:block; }
 .slot-body { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
 .slot-name { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; color: var(--text-secondary); text-shadow:0 2px 4px #000; }
 .upload-slot.loaded .slot-name { color: #fff; }
 
-/* Tool Panel */
-.tool-panel { background: var(--bg-panel); border: 1px solid var(--border-mid); border-radius: var(--radius); overflow:hidden; }
-.tool-row { display:flex; border-bottom: 1px solid var(--border-dim); }
-.tool-row:last-child { border-bottom:none; }
+/* ── PREMIUM TOOL BUTTONS ── */
+.tool-panel { background: transparent; border-radius: var(--radius); overflow:hidden; }
+.tool-row { display:flex; gap: 8px; margin-bottom: 12px; }
 
 .tool-btn {
-  flex:1; padding: 12px 10px; background:transparent; border:none; border-right: 1px solid var(--border-dim);
+  flex:1; padding: 14px 6px; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
   color: var(--text-secondary); font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 700;
-  letter-spacing: 1px; text-transform: uppercase; cursor:pointer; display:flex; align-items:center; justify-content:center; gap: 6px;
+  letter-spacing: 1px; text-transform: uppercase; cursor:pointer; display:flex; align-items:center; justify-content:center; gap: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: all 0.2s ease;
 }
-.tool-btn:last-child { border-right:none; }
-.tool-btn.active { color: var(--text-primary); background: rgba(200,0,26,0.15); }
-.tool-btn.active-gold { color: var(--gold-bright); background: rgba(232,160,0,0.1); }
+.tool-btn:active { transform: translateY(2px); box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+.tool-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(200,0,26,0.2) 0%, rgba(200,0,26,0.05) 100%);
+  border-color: rgba(200,0,26,0.6);
+  box-shadow: 0 4px 15px rgba(200,0,26,0.25), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.tool-btn-gold.active {
+  color: var(--gold-bright);
+  background: linear-gradient(135deg, rgba(232,160,0,0.15) 0%, rgba(232,160,0,0.05) 100%);
+  border-color: rgba(232,160,0,0.5);
+  box-shadow: 0 4px 15px rgba(232,160,0,0.2), inset 0 1px 0 rgba(255,255,255,0.05);
+}
 
 /* Settings Block */
-.settings-block { display:none; padding:12px; background: rgba(0,0,0,0.3); border-bottom: 1px solid var(--border-dim); flex-direction:column; gap:10px; }
-.settings-block.open { display:flex; }
+.settings-block { display:none; padding:15px; background: var(--bg-panel); border: 1px solid var(--border-mid); border-radius: var(--radius); flex-direction:column; gap:12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 8px 20px rgba(0,0,0,0.5); }
+.settings-block.open { display:flex; animation: slideIn 0.2s ease-out; }
+@keyframes slideIn { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
 
 /* Inputs */
-.input-group { display:flex; flex-direction:column; gap:4px; }
-.input-group label { font-family: 'Rajdhani', sans-serif; font-size: 10px; color: var(--text-dim); text-transform:uppercase; letter-spacing:1px;}
+.input-group { display:flex; flex-direction:column; gap:6px; }
+.input-group label { font-family: 'Rajdhani', sans-serif; font-size: 11px; color: var(--text-secondary); text-transform:uppercase; letter-spacing:1px; display:flex; justify-content:space-between; font-weight:600;}
 .input-box {
   width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1);
-  border-radius:6px; color:#fff; font-family:'Hind Siliguri', sans-serif; font-size:16px; font-weight:600; padding:10px;
-  outline:none; transition:border 0.2s;
+  border-radius:6px; color:#fff; font-family:'Hind Siliguri', sans-serif; font-size:16px; font-weight:600; padding:12px;
+  outline:none; transition:all 0.2s; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
 }
-.input-box:focus { border-color:var(--crimson); background:rgba(200,0,26,0.05); }
-textarea.input-box { resize:vertical; min-height:60px; }
-.hl-yellow:focus { border-color:var(--gold); }
+.input-box:focus { border-color:var(--crimson); background:rgba(200,0,26,0.05); box-shadow: 0 0 0 3px rgba(200,0,26,0.1), inset 0 2px 4px rgba(0,0,0,0.2); }
+textarea.input-box { resize:vertical; min-height:80px; }
+.hl-yellow:focus { border-color:var(--gold); box-shadow: 0 0 0 3px rgba(232,160,0,0.1), inset 0 2px 4px rgba(0,0,0,0.2); }
 .hl-red:focus { border-color:var(--crimson-light); }
 
 /* Buttons & Sliders */
 .btn-download {
-  width:100%; padding: 15px; background: linear-gradient(135deg, #a00015 0%, #cc001f 50%, #e0002a 100%);
-  border:none; border-radius: var(--radius); color:#fff; font-family: 'Bebas Neue', sans-serif; font-size: 20px;
-  letter-spacing: 3px; cursor:pointer; box-shadow: 0 4px 20px rgba(200,0,26,0.4); margin-top:10px;
+  width:100%; padding: 16px; background: linear-gradient(135deg, #a00015 0%, #cc001f 50%, #e0002a 100%);
+  border:none; border-radius: var(--radius); color:#fff; font-family: 'Bebas Neue', sans-serif; font-size: 22px;
+  letter-spacing: 3px; cursor:pointer; box-shadow: 0 6px 25px rgba(200,0,26,0.5), inset 0 1px 0 rgba(255,255,255,0.2); transition: all 0.2s;
 }
-.btn-download:active { transform:scale(0.98); }
+.btn-download:active { transform:scale(0.97); box-shadow: 0 2px 10px rgba(200,0,26,0.5); }
 .status { text-align:center; font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 600; color: var(--text-dim); padding: 5px; }
 
-.mode-tabs { display:flex; gap:4px; margin-bottom:8px;}
-.mode-tab { flex:1; padding:8px; background:rgba(255,255,255,0.05); border:none; border-radius:4px; color:var(--text-secondary); font-size:11px; font-weight:700; cursor:pointer;}
-.mode-tab.sel { background:var(--crimson); color:#fff; }
+.mode-tabs { display:flex; gap:6px; margin-bottom:8px; background:rgba(0,0,0,0.3); padding:4px; border-radius:8px;}
+.mode-tab { flex:1; padding:10px; background:transparent; border:none; border-radius:6px; color:var(--text-secondary); font-size:12px; font-weight:700; cursor:pointer; transition: all 0.2s;}
+.mode-tab.sel { background:var(--crimson); color:#fff; box-shadow: 0 2px 10px rgba(200,0,26,0.4); }
 input[type="file"] { display:none; }
-input[type=range].mini-range { flex:1; height:4px; -webkit-appearance:none; background:rgba(255,255,255,0.1); border-radius:2px; }
-input[type=range].mini-range::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:var(--text-secondary); cursor:pointer;}
+
+/* Custom Sliders for Adjustments */
+input[type=range].mini-range { flex:1; height:6px; -webkit-appearance:none; background:rgba(255,255,255,0.1); border-radius:3px; margin: 12px 0; outline:none; }
+input[type=range].mini-range::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:var(--crimson-light); cursor:pointer; box-shadow: 0 0 10px rgba(200,0,26,0.6); border: 2px solid #fff;}
+
+/* ── LOCK SYSTEM UI ── */
+.lock-wrap { display: flex; align-items: center; justify-content: center; background: rgba(200,0,26,0.06); padding: 12px; border-radius: 8px; cursor: pointer; border: 1px solid rgba(200,0,26,0.2); transition: all 0.2s; margin-bottom: 10px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);}
+.lock-wrap:hover { background: rgba(200,0,26,0.1); border-color: rgba(200,0,26,0.4); }
+.lock-wrap.is-unlocked { background: rgba(100,220,120,0.08); border-color: rgba(100,220,120,0.3); box-shadow: 0 0 10px rgba(100,220,120,0.1), inset 0 2px 5px rgba(0,0,0,0.2); }
+.lock-wrap input { margin-right: 10px; cursor: pointer; width: 18px; height: 18px; accent-color: var(--crimson); }
+.lock-text { font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1px; color: var(--text-secondary); text-transform: uppercase; }
+.lock-wrap.is-unlocked .lock-text { color: #5dba6e; }
+
+.slider-group { transition: opacity 0.3s, filter 0.3s; display:flex; flex-direction:column; gap:5px; }
+.slider-group.locked { opacity: 0.3; filter: grayscale(100%); pointer-events: none; }
+
 </style>
 </head>
 <body>
@@ -187,9 +215,11 @@ input[type=range].mini-range::-webkit-slider-thumb { -webkit-appearance:none; wi
     <div class="sec-label">Card Settings</div>
     <div class="tool-panel">
 
+      <!-- Premium EQUAL Size Buttons -->
       <div class="tool-row">
         <button class="tool-btn active" id="btnText" onclick="setTool('text')">📝 Text Setup</button>
-        <button class="tool-btn" id="btnPaint" onclick="setTool('paint')">🖌 Privacy Brush</button>
+        <button class="tool-btn" id="btnImage" onclick="setTool('image')">🖼 Adjust</button>
+        <button class="tool-btn" id="btnPaint" onclick="setTool('paint')">🖌 Brush</button>
       </div>
       
       <!-- Text Panel -->
@@ -205,6 +235,36 @@ input[type=range].mini-range::-webkit-slider-thumb { -webkit-appearance:none; wi
         <div class="input-group">
           <label style="color:var(--crimson-light)">Strike Words (Red Line) - Comma separated</label>
           <input type="text" id="stText" class="input-box hl-red" placeholder="e.g. অপসারণ" oninput="renderFull()">
+        </div>
+      </div>
+
+      <!-- IMAGE ADJUSTMENT PANEL (NEW & LOCKED) -->
+      <div class="settings-block" id="imageSettings">
+        <div class="mode-tabs">
+          <button class="mode-tab sel" id="tabEv1" onclick="selectEv(1)">PHOTO 1</button>
+          <button class="mode-tab" id="tabEv2" onclick="selectEv(2)">PHOTO 2</button>
+        </div>
+        
+        <!-- Premium Lock Toggle -->
+        <label class="lock-wrap" id="lockWrap">
+          <input type="checkbox" id="lockCheck" onchange="toggleLock()">
+          <span class="lock-text" id="lockText">🔒 Locked (Click to Edit)</span>
+        </label>
+
+        <!-- Slider Group -->
+        <div class="slider-group locked" id="adjustControls">
+          <div class="input-group">
+            <label>Zoom Level <span id="valZoom">100%</span></label>
+            <input type="range" class="mini-range" id="adjZoom" min="100" max="300" value="100" oninput="updateImageState()">
+          </div>
+          <div class="input-group">
+            <label>Move Left ↔ Right (X-Axis)</label>
+            <input type="range" class="mini-range" id="adjX" min="0" max="100" value="50" oninput="updateImageState()">
+          </div>
+          <div class="input-group">
+            <label>Move Up ↕ Down (Y-Axis)</label>
+            <input type="range" class="mini-range" id="adjY" min="0" max="100" value="50" oninput="updateImageState()">
+          </div>
         </div>
       </div>
 
@@ -224,8 +284,9 @@ input[type=range].mini-range::-webkit-slider-thumb { -webkit-appearance:none; wi
         </div>
       </div>
 
-      <div class="tool-row">
-        <button class="tool-btn active-gold" id="logoBtn" onclick="toggleLogo()">🛡 Toggle Watermark</button>
+      <!-- Watermark Button Row -->
+      <div class="tool-row" style="margin-top:5px; margin-bottom:0;">
+        <button class="tool-btn tool-btn-gold active-gold" id="logoBtn" onclick="toggleLogo()">🛡 Toggle Watermark</button>
       </div>
 
     </div>
@@ -261,25 +322,23 @@ let activeTool = 'text';
 let paintMode = 'blur';
 let paintHistory = [];
 
-// MATHEMATICALLY PERFECT CUSTOM COORDINATES (Since background is plain)
-// Canvas W: 1080. Padding Left/Right: 80px. Gap: 40px. Box Width: 440px.
-// 80 + 440 + 40 + 440 + 80 = 1080.
-// Height: 780px. Placed nicely at Y=80.
+// Adjustment States
+let p1Img = null, p2Img = null;
+let activeEv = 1;
+let isLocked = true; // Lock System ON by default
+let pStates = [ { zoom: 100, ox: 50, oy: 50 }, { zoom: 100, ox: 50, oy: 50 } ];
+
+// MATHEMATICALLY PERFECT CUSTOM COORDINATES 
 const BOX1 = { x: 80, y: 80, w: 440, h: 780, r: 24 };
 const BOX2 = { x: 560, y: 80, w: 440, h: 780, r: 24 };
 
-let p1Img = null, p2Img = null;
-
 // Ensure font is loaded before drawing text
-document.fonts.ready.then(() => {
-  renderFull();
-});
+document.fonts.ready.then(() => { renderFull(); });
 
 // ── Initialization ──
 const bgTry = new Image();
 bgTry.crossOrigin = 'anonymous';
 bgTry.onload = () => { bgImg = bgTry; renderFull(); };
-// Plain Red Background provided
 bgTry.src = 'https://i.ibb.co/7dP87ThV/PLPL-Osman20260521-195044.jpg';
 
 const logoTry = new Image();
@@ -296,15 +355,69 @@ function loadPhoto(input, n) {
     const img = new Image();
     img.onload = () => {
       if(n === 1) p1Img = img; else p2Img = img;
+      
+      // Reset position/zoom
+      pStates[n-1] = { zoom: 100, ox: 50, oy: 50 }; 
+      
       document.getElementById('prev'+n).src = e.target.result;
       document.getElementById('slot'+n).classList.add('loaded');
+      
+      // Select appropriate tab and auto-switch to Adjust panel
+      selectEv(n);
+      setTool('image');
       renderFull();
-      msg('Photo ' + n + ' placed and stroked.', 'ok');
+      msg(`Photo ${n} uploaded. Click Unlock to adjust Zoom/Position.`, 'ok');
     };
     img.src = e.target.result;
   };
   reader.readAsDataURL(file);
   input.value = '';
+}
+
+// ── Image Adjustment Controls ──
+function selectEv(n) {
+  activeEv = n;
+  document.getElementById('tabEv1').classList.toggle('sel', n === 1);
+  document.getElementById('tabEv2').classList.toggle('sel', n === 2);
+  const s = pStates[n-1];
+  document.getElementById('adjZoom').value = s.zoom;
+  document.getElementById('adjX').value = s.ox;
+  document.getElementById('adjY').value = s.oy;
+  document.getElementById('valZoom').innerText = s.zoom + '%';
+}
+
+function updateImageState() {
+  if (isLocked) return; 
+  const z = parseInt(document.getElementById('adjZoom').value);
+  const x = parseInt(document.getElementById('adjX').value);
+  const y = parseInt(document.getElementById('adjY').value);
+  pStates[activeEv-1] = { zoom: z, ox: x, oy: y };
+  document.getElementById('valZoom').innerText = z + '%';
+  renderFull();
+}
+
+// ── Lock System Controls ──
+function toggleLock() {
+  isLocked = !document.getElementById('lockCheck').checked;
+  updateLockUI();
+}
+
+function updateLockUI() {
+  const wrap = document.getElementById('lockWrap');
+  const text = document.getElementById('lockText');
+  const controls = document.getElementById('adjustControls');
+  
+  if(isLocked) {
+    wrap.classList.remove('is-unlocked');
+    text.textContent = '🔒 Locked (Click to Edit)';
+    controls.classList.add('locked');
+    msg('Controls locked safely.', '');
+  } else {
+    wrap.classList.add('is-unlocked');
+    text.textContent = '🔓 Unlocked (Adjust Now)';
+    controls.classList.remove('locked');
+    msg('Adjust zoom & position of photo.', 'info');
+  }
 }
 
 // ── Rendering Engine ──
@@ -316,8 +429,8 @@ function updateBase() {
     bCtx.fillStyle='#110003'; bCtx.fillRect(0,0,W,H);
   }
 
-  // Draw and clip images with CUSTOM RED STROKE
-  [ {img:p1Img, b:BOX1}, {img:p2Img, b:BOX2} ].forEach(slot => {
+  // Draw and clip images with CUSTOM RED STROKE AND ADJUSTMENTS
+  [ {img:p1Img, b:BOX1, s:pStates[0]}, {img:p2Img, b:BOX2, s:pStates[1]} ].forEach(slot => {
     if(slot.img) {
       // 1. Draw Image Area
       bCtx.save();
@@ -327,12 +440,19 @@ function updateBase() {
       roundPath(bCtx, slot.b.x, slot.b.y, slot.b.w, slot.b.h, slot.b.r);
       bCtx.clip();
       
-      // Object-fit Cover Calculation
-      const scale = Math.max(slot.b.w / slot.img.width, slot.b.h / slot.img.height);
-      const w = slot.img.width * scale;
-      const h = slot.img.height * scale;
-      const dx = slot.b.x + (slot.b.w - w) / 2;
-      const dy = slot.b.y + (slot.b.h - h) / 2;
+      // Object-fit Cover Calculation with Zoom & Pan
+      const baseScale = Math.max(slot.b.w / slot.img.width, slot.b.h / slot.img.height);
+      const finalScale = baseScale * (slot.s.zoom / 100);
+      
+      const w = slot.img.width * finalScale;
+      const h = slot.img.height * finalScale;
+      
+      const extraW = w - slot.b.w;
+      const extraH = h - slot.b.h;
+      
+      // X and Y Offsets based on user input (0-100%)
+      const dx = slot.b.x - (extraW * (slot.s.ox / 100));
+      const dy = slot.b.y - (extraH * (slot.s.oy / 100));
       
       bCtx.drawImage(slot.img, dx, dy, w, h);
       bCtx.restore();
@@ -340,8 +460,8 @@ function updateBase() {
       // 2. Draw Professional Red Stroke over it
       bCtx.save();
       roundPath(bCtx, slot.b.x, slot.b.y, slot.b.w, slot.b.h, slot.b.r);
-      bCtx.lineWidth = 8; // Bold, professional stroke
-      bCtx.strokeStyle = '#ff0000'; // Pure bright red
+      bCtx.lineWidth = 8; 
+      bCtx.strokeStyle = '#ff0000'; 
       bCtx.stroke();
       bCtx.restore();
 
@@ -363,14 +483,13 @@ function renderFull() {
   updateBase();
   ctx.clearRect(0,0,W,H);
   ctx.drawImage(baseCanvas, 0, 0);
-  ctx.drawImage(paintCanvas, 0, 0); // Paint Layer under Text
+  ctx.drawImage(paintCanvas, 0, 0); 
   drawText();
   
   if(showLogo && logoImg) {
     ctx.save();
-    ctx.globalAlpha = 0.15; // Low opacity
+    ctx.globalAlpha = 0.15; 
     const ls = 400;
-    // Centered exactly between the two boxes vertically
     ctx.drawImage(logoImg, (W-ls)/2, (BOX1.y+BOX1.h/2)-ls/2, ls, ls);
     ctx.restore();
   }
@@ -378,16 +497,11 @@ function renderFull() {
 
 function roundPath(context, x, y, w, h, r) {
   context.beginPath();
-  context.moveTo(x+r, y);
-  context.lineTo(x+w-r, y);
-  context.quadraticCurveTo(x+w, y, x+w, y+r);
-  context.lineTo(x+w, y+h-r);
-  context.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
-  context.lineTo(x+r, y+h);
-  context.quadraticCurveTo(x, y+h, x, y+h-r);
-  context.lineTo(x, y+r);
-  context.quadraticCurveTo(x, y, x+r, y);
-  context.closePath();
+  context.moveTo(x+r, y); context.lineTo(x+w-r, y);
+  context.quadraticCurveTo(x+w, y, x+w, y+r); context.lineTo(x+w, y+h-r);
+  context.quadraticCurveTo(x+w, y+h, x+w-r, y+h); context.lineTo(x+r, y+h);
+  context.quadraticCurveTo(x, y+h, x, y+h-r); context.lineTo(x, y+r);
+  context.quadraticCurveTo(x, y, x+r, y); context.closePath();
 }
 
 // ── Text Engine ──
@@ -430,7 +544,6 @@ function drawText() {
     }
   });
 
-  // Font Setup: Changed to Hind Siliguri
   ctx.font = "700 42px 'Hind Siliguri', sans-serif";
   const MAX_W = 960;
   let lines = [], currentLine = [], currentW = 0;
@@ -472,25 +585,15 @@ function drawText() {
     let y = startY + i * lineHeight;
 
     line.words.forEach(item => {
-      // DEFAULT TEXT IS ALWAYS WHITE
       ctx.fillStyle = '#ffffff';
-      
-      if(item.style === 'highlight') {
-        ctx.fillStyle = '#ffbe2e'; // Yellow Highlight
-      }
-      // If it's strike, text stays white, only the line is red
+      if(item.style === 'highlight') { ctx.fillStyle = '#ffbe2e'; }
 
       ctx.fillText(item.text, x, y);
 
-      // Red Strikethrough line perfectly over the text
       if(item.style === 'strike' && !item.isSpace) {
         ctx.beginPath();
-        // Drawing red line in the middle of the text
-        ctx.moveTo(x, y + 4);
-        ctx.lineTo(x + item.w, y + 4);
-        ctx.strokeStyle = '#ff0000'; // Pure red line
-        ctx.lineWidth = 5;
-        ctx.stroke();
+        ctx.moveTo(x, y + 4); ctx.lineTo(x + item.w, y + 4);
+        ctx.strokeStyle = '#ff0000'; ctx.lineWidth = 5; ctx.stroke();
       }
       x += item.w;
     });
@@ -507,11 +610,23 @@ function toggleLogo() {
 function setTool(tool) {
   activeTool = tool;
   document.getElementById('btnText').classList.toggle('active', tool==='text');
+  document.getElementById('btnImage').classList.toggle('active', tool==='image');
   document.getElementById('btnPaint').classList.toggle('active', tool==='paint');
+  
   canvas.className = tool === 'paint' ? 'tool-paint' : '';
   
-  document.getElementById('textSettings').classList.toggle('open', tool==='text');
-  document.getElementById('paintSettings').classList.toggle('open', tool==='paint');
+  document.getElementById('textSettings').classList.remove('open');
+  document.getElementById('imageSettings').classList.remove('open');
+  document.getElementById('paintSettings').classList.remove('open');
+  
+  document.getElementById(tool + 'Settings').classList.add('open');
+  
+  // Reset lock when opening image adjust tab
+  if (tool === 'image') {
+    isLocked = true;
+    document.getElementById('lockCheck').checked = false;
+    updateLockUI();
+  }
 }
 
 function setPaintMode(m) {
@@ -531,40 +646,29 @@ function getPos(e) {
 
 let painting = false;
 
-canvas.addEventListener('mousedown', handleStart);
-canvas.addEventListener('touchstart', handleStart, {passive:false});
-canvas.addEventListener('mousemove', handleMove);
-canvas.addEventListener('touchmove', handleMove, {passive:false});
-canvas.addEventListener('mouseup', handleEnd);
-canvas.addEventListener('touchend', handleEnd);
-canvas.addEventListener('mouseleave', handleEnd);
+canvas.addEventListener('mousedown', handleStart); canvas.addEventListener('touchstart', handleStart, {passive:false});
+canvas.addEventListener('mousemove', handleMove); canvas.addEventListener('touchmove', handleMove, {passive:false});
+canvas.addEventListener('mouseup', handleEnd); canvas.addEventListener('touchend', handleEnd); canvas.addEventListener('mouseleave', handleEnd);
 
 function handleStart(e) {
   if(activeTool !== 'paint') return;
   if(e.cancelable) e.preventDefault();
-  painting = true;
-  savePaintHistory();
-  const {x, y} = getPos(e);
-  doPaint(x, y);
+  painting = true; savePaintHistory(); const {x, y} = getPos(e); doPaint(x, y);
 }
 
 function handleMove(e) {
   if(!painting || activeTool !== 'paint') return;
   if(e.cancelable) e.preventDefault();
-  const {x, y} = getPos(e);
-  doPaint(x, y);
+  const {x, y} = getPos(e); doPaint(x, y);
 }
 
 function handleEnd() { painting = false; }
 
 function doPaint(cx, cy) {
   const r = parseInt(document.getElementById('brushSize').value);
-  
-  const sampleCanvas = document.createElement('canvas');
-  sampleCanvas.width = W; sampleCanvas.height = H;
+  const sampleCanvas = document.createElement('canvas'); sampleCanvas.width = W; sampleCanvas.height = H;
   const sCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
-  sCtx.drawImage(baseCanvas, 0, 0);
-  sCtx.drawImage(paintCanvas, 0, 0);
+  sCtx.drawImage(baseCanvas, 0, 0); sCtx.drawImage(paintCanvas, 0, 0);
 
   const x1 = Math.max(0, cx-r|0), y1 = Math.max(0, cy-r|0);
   const x2 = Math.min(W, cx+r|0), y2 = Math.min(H, cy+r|0);
@@ -578,14 +682,10 @@ function doPaint(cx, cy) {
     ptCtx.drawImage(sampleCanvas, x1, y1, w, h, 0, 0, w, h);
     ptCtx.filter = 'none';
 
-    pCtx.save();
-    pCtx.beginPath(); pCtx.arc(cx, cy, r, 0, Math.PI*2); pCtx.clip();
-    pCtx.drawImage(patch, x1, y1);
-    pCtx.restore();
+    pCtx.save(); pCtx.beginPath(); pCtx.arc(cx, cy, r, 0, Math.PI*2); pCtx.clip(); pCtx.drawImage(patch, x1, y1); pCtx.restore();
   } else {
     const block = Math.max(8, Math.round(r*0.35));
-    pCtx.save();
-    pCtx.beginPath(); pCtx.arc(cx, cy, r, 0, Math.PI*2); pCtx.clip();
+    pCtx.save(); pCtx.beginPath(); pCtx.arc(cx, cy, r, 0, Math.PI*2); pCtx.clip();
     
     for(let bx=x1; bx<x2; bx+=block) {
       for(let by=y1; by<y2; by+=block) {
@@ -593,10 +693,7 @@ function doPaint(cx, cy) {
         const imgData = sCtx.getImageData(bx, by, bw, bh).data;
         let rr=0, gg=0, bb=0, count=0;
         for(let i=0; i<imgData.length; i+=4) { rr+=imgData[i]; gg+=imgData[i+1]; bb+=imgData[i+2]; count++; }
-        if(count>0) {
-          pCtx.fillStyle = `rgb(${rr/count},${gg/count},${bb/count})`;
-          pCtx.fillRect(bx, by, bw+1, bh+1);
-        }
+        if(count>0) { pCtx.fillStyle = `rgb(${rr/count},${gg/count},${bb/count})`; pCtx.fillRect(bx, by, bw+1, bh+1); }
       }
     }
     pCtx.restore();
@@ -604,20 +701,9 @@ function doPaint(cx, cy) {
   renderFull();
 }
 
-function savePaintHistory() {
-  paintHistory.push(pCtx.getImageData(0,0,W,H));
-  if(paintHistory.length > 10) paintHistory.shift();
-}
-function undoPaint() {
-  if(!paintHistory.length) return;
-  pCtx.putImageData(paintHistory.pop(), 0, 0);
-  renderFull();
-}
-function clearPaint() {
-  pCtx.clearRect(0,0,W,H);
-  paintHistory = [];
-  renderFull();
-}
+function savePaintHistory() { paintHistory.push(pCtx.getImageData(0,0,W,H)); if(paintHistory.length > 10) paintHistory.shift(); }
+function undoPaint() { if(!paintHistory.length) return; pCtx.putImageData(paintHistory.pop(), 0, 0); renderFull(); }
+function clearPaint() { pCtx.clearRect(0,0,W,H); paintHistory = []; renderFull(); }
 
 // ── Misc ──
 function downloadCard() {
@@ -628,7 +714,6 @@ function downloadCard() {
   a.click();
   msg('Card downloaded successfully!', 'ok');
 }
-
 function msg(text) { document.getElementById('status').textContent = text; }
 </script>
 </body>
